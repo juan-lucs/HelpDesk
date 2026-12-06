@@ -6,6 +6,7 @@ import com.juanlucas.helpdesk.Model.Entity.Usuario;
 import com.juanlucas.helpdesk.Service.ComentarioService;
 import com.juanlucas.helpdesk.controller.DTO.ComentarioDTO;
 import com.juanlucas.helpdesk.controller.DTO.ComentarioRetornoDTO;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class ComentarioController {
     private final ComentarioService service;
 
     @PostMapping()
-    public ResponseEntity<Void> criarComentario(@RequestBody ComentarioDTO dto) {
+    public ResponseEntity<Void> criarComentario(@Valid @RequestBody ComentarioDTO dto) {
         var comentarioEntidade = dto.mapearparaChamado();
         service.criarComentario(comentarioEntidade, dto.idChamado(), dto.idAutor());
 
