@@ -23,7 +23,6 @@ public class UsuarioController {
 
     @PostMapping
     public ResponseEntity<?> salvarUsuario(@Valid @RequestBody UsuarioDTO usuario) {
-        try {
             var usuarioEntidade = usuario.mapearparaUsuario();
 
             service.salvarUsuario(usuarioEntidade);
@@ -32,25 +31,15 @@ public class UsuarioController {
             URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(usuarioEntidade.getId()).toUri();
 
             return ResponseEntity.created(location).build(); // Uma resposta boa, dizendo que usuario foi criado
-        } catch (EmailJaCadastradoException e) {
-            var erroDTO = ErroResposta.conflito(e.getMessage());
-            return ResponseEntity.status(erroDTO.status()).body(erroDTO);
         }
-    }
-
     @PostMapping("/tecnico")
     public ResponseEntity<?> salvarTecnico(@Valid @RequestBody TecnicoDTO tecnico) {
-        try {
             var tecnicoEntidade = tecnico.mapearparaTenico();
             service.salvarTecnico(tecnicoEntidade);
 
             // http://localhost:8080/tecnico/ID DO USUARIO QUE FOI CRIADO PELO BANCOOO
             URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(tecnicoEntidade.getId()).toUri();
             return ResponseEntity.created(location).build();
-        } catch (EmailJaCadastradoException e) {
-            var erroDTO = ErroResposta.conflito(e.getMessage()); // E-mail duplicado é 409; validação de campos é 422 (contrato-api.md).
-            return ResponseEntity.status(erroDTO.status()).body(erroDTO);
-        }
         }
 
     @GetMapping("{id}")
