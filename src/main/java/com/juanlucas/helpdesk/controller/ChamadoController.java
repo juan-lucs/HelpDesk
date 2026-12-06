@@ -9,6 +9,7 @@ import com.juanlucas.helpdesk.Service.ChamadoService;
 import com.juanlucas.helpdesk.controller.DTO.ChamadoDTO;
 import com.juanlucas.helpdesk.controller.DTO.ErroCampo;
 import com.juanlucas.helpdesk.controller.DTO.ErroResposta;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +32,7 @@ public class ChamadoController {
 
 
     @PostMapping("/chamado")
-    public ResponseEntity<?> criarChamado(@RequestBody ChamadoDTO c) {
+    public ResponseEntity<?> criarChamado(@Valid @RequestBody ChamadoDTO c) {
         var chamadoEntidade = c.mapearparaChamado();
         try {
             service.criarChamado(chamadoEntidade, c.usuarioCriadorId());
