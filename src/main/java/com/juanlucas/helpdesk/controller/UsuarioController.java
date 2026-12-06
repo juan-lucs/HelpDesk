@@ -5,6 +5,7 @@ import com.juanlucas.helpdesk.Service.UsuarioService;
 import com.juanlucas.helpdesk.controller.DTO.ErroResposta;
 import com.juanlucas.helpdesk.controller.DTO.TecnicoDTO;
 import com.juanlucas.helpdesk.controller.DTO.UsuarioDTO;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +22,7 @@ public class UsuarioController {
     private final UsuarioService service;
 
     @PostMapping
-    public ResponseEntity<?> salvarUsuario(@RequestBody UsuarioDTO usuario) {
+    public ResponseEntity<?> salvarUsuario(@Valid @RequestBody UsuarioDTO usuario) {
         try {
             var usuarioEntidade = usuario.mapearparaUsuario();
 
@@ -38,7 +39,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/tecnico")
-    public ResponseEntity<?> salvarTecnico(@RequestBody TecnicoDTO tecnico) {
+    public ResponseEntity<?> salvarTecnico(@Valid @RequestBody TecnicoDTO tecnico) {
         try {
             var tecnicoEntidade = tecnico.mapearparaTenico();
             service.salvarTecnico(tecnicoEntidade);
