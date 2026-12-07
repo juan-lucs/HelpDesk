@@ -18,7 +18,7 @@ public record ChamadoDTO(
         CategoriaChamado categoria,
         @NotNull(message = "A prioridade deve ser preenchida!")
         PrioridadeChamado prioridade,
-        @NotBlank(message = "O chamado precisa ter um Criador válido!")
+        @NotNull(message = "O chamado precisa ter um Criador válido!")
         UUID usuarioCriadorId,
         UUID idChamado) {
     public Chamado mapearparaChamado() {

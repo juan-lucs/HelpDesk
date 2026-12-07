@@ -10,8 +10,8 @@ public record ErroResposta(int status, String mensagem, List<ErroCampo> erros) {
         return new ErroResposta(HttpStatus.BAD_REQUEST.value(), mensagem, List.of());
     }
 
-    public static ErroResposta conflito(String mensagem) {
-        return new ErroResposta(HttpStatus.CONFLICT.value(), mensagem, List.of());
+    public static ErroResposta conflito(String mensagem, List<ErroCampo> erros) {
+        return new ErroResposta(HttpStatus.CONFLICT.value(), mensagem, erros);
     }
 
     public static ErroResposta validacao(List<ErroCampo> erros) {
