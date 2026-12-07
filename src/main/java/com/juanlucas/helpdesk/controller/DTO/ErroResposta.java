@@ -7,12 +7,14 @@ import java.util.List;
 public record ErroResposta(int status, String mensagem, List<ErroCampo> erros) {
 
     public static ErroResposta respostaPadrao(String mensagem) {
-      return new ErroResposta(HttpStatus.BAD_REQUEST.value(), mensagem, List.of());
+        return new ErroResposta(HttpStatus.BAD_REQUEST.value(), mensagem, List.of());
     }
 
     public static ErroResposta conflito(String mensagem) {
-        return new ErroResposta(HttpStatus.CONTINUE.value(), mensagem, List.of());
+        return new ErroResposta(HttpStatus.CONFLICT.value(), mensagem, List.of());
     }
 
-
+    public static ErroResposta validacao(List<ErroCampo> erros) {
+        return new ErroResposta(422, "Erro de validação", erros);
+    }
 }

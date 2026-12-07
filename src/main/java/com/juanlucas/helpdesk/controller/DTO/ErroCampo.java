@@ -1,4 +1,5 @@
 package com.juanlucas.helpdesk.controller.DTO;
 
-public record ErroCampo(String campo, String erro) {
+public record ErroCampo(String field, String error) {
+
 }

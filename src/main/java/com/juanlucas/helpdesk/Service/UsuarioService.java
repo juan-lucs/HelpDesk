@@ -1,10 +1,12 @@
 package com.juanlucas.helpdesk.Service;
 
 import com.juanlucas.helpdesk.Exception.EmailJaCadastradoException;
+import com.juanlucas.helpdesk.Model.Entity.Chamado;
 import com.juanlucas.helpdesk.Model.Entity.Tecnico;
 import com.juanlucas.helpdesk.Model.Entity.Usuario;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -15,6 +17,14 @@ import java.util.UUID;
 public class UsuarioService {
 
     private final UsuarioRepository repository;
+
+    private void verificarEmail(String email) throws EmailJaCadastradoException {
+        if (repository.existsByEmail(email)) {
+            throw new EmailJaCadastradoException(
+                    "Email já cadastrado"
+            );
+        }
+    }
 
     public void salvarUsuario(Usuario usuario) throws EmailJaCadastradoException {
         verificarEmail(usuario.getEmail());
@@ -31,24 +41,12 @@ public class UsuarioService {
         repository.save(tecnico);
     }
 
-    private void verificarEmail(String email) throws EmailJaCadastradoException {
-        if (repository.existsByEmail(email)) {
-            throw new EmailJaCadastradoException(
-                    "Email já cadastrado"
-            );
-        }
-    }
-
     public Optional<Usuario> pegarPorId(UUID idUser) {
-        return repository.findById(idUser);
+        return repository.findUsuarioByid(idUser);
     }
 
     public Optional<Tecnico> pegarTecnicoPorId(UUID idTec) {
         return repository.findTecnicoByid(idTec);
     }
 
-
-    public List<Tecnico> pegarTodosTecnicos(){
-        return repository.buscarTecnicos();
-    }
 }
