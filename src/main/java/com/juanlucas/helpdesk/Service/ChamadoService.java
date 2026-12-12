@@ -6,10 +6,13 @@ import com.juanlucas.helpdesk.Enum.StatusChamado;
 import com.juanlucas.helpdesk.Exception.*;
 import com.juanlucas.helpdesk.Model.Entity.Chamado;
 import com.juanlucas.helpdesk.Model.Entity.Historico;
+import com.juanlucas.helpdesk.Model.Entity.Tecnico;
 import com.juanlucas.helpdesk.repository.ChamadoRepository;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +31,6 @@ public class ChamadoService {
     private final UsuarioRepository repositoryUsuario;
     private final HistoricoService serviceHistorico;
 
-    // TODO:consultar abertura de chamados no contrato-api.md.
     @Transactional // IMPORTANTE PARA GARANTIR QUE O CHAMADO VAI SER SALVO JUNTO COM A ALTERAÇÃO DO HISTÓRICO
     public void criarChamado(Chamado c, UUID idUsuario) { // Chamado vem com titulo, descricao, categoria, prioridade e Status já definidos
         var usuario = repositoryUsuario.findById(idUsuario)
@@ -47,7 +49,8 @@ public class ChamadoService {
     }
 
     // import jakarta.persistence.criteria.Predicate;  <- precisa ser este Predicate
-
+    // Aqui eu não uso o QUERY BY EXAMPLE, porque ele é mais usado quando eu preciso pesquisar algo "parecido" com um objeto que eu já tenho. Normalmente apenas com String e objetos de textos simples
+    // O Specification é bom para colocar condições e detalhes específicos.
     public List<Chamado> filtrar(String titulo, CategoriaChamado categoria,
                                  PrioridadeChamado prioridade, LocalDate dataCriacao, UUID idCriador, UUID idTecnico) {
 
