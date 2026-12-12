@@ -16,7 +16,7 @@ import java.util.UUID;
 
 // TODO: revisar erros, validação e rotas; consultar usuários e técnicos no contrato-api.md.
 @RestController
-@RequestMapping("usuario")
+@RequestMapping("usuarios")
 @RequiredArgsConstructor
 public class UsuarioController {
     private final UsuarioService service;
@@ -32,7 +32,7 @@ public class UsuarioController {
 
             return ResponseEntity.created(location).build(); // Uma resposta boa, dizendo que usuario foi criado
         }
-    @PostMapping("/tecnico")
+    @PostMapping("/tecnicos")
     public ResponseEntity<?> salvarTecnico(@Valid @RequestBody TecnicoDTO tecnico) {
             var tecnicoEntidade = tecnico.mapearparaTenico();
             service.salvarTecnico(tecnicoEntidade);
@@ -58,7 +58,7 @@ public class UsuarioController {
             // Eles RECEBEM o valor que será usado no código depois da seta.
     }
 
-    @GetMapping("/tecnico/{id}")
+    @GetMapping("/tecnicos/{id}")
     public ResponseEntity<TecnicoDTO> pegarPorIdTecnico(@PathVariable("id") String id) {
         var idTec = UUID.fromString(id);
 
