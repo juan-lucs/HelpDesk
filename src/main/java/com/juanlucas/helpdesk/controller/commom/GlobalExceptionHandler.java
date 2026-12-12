@@ -1,6 +1,6 @@
 package com.juanlucas.helpdesk.controller.commom;
 
-import com.juanlucas.helpdesk.Exception.EmailJaCadastradoException;
+import com.juanlucas.helpdesk.Exception.*;
 import com.juanlucas.helpdesk.controller.DTO.ErroCampo;
 import com.juanlucas.helpdesk.controller.DTO.ErroResposta;
 import org.springframework.http.HttpStatus;
@@ -11,10 +11,34 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestControllerAdvice // ele vai capturar exceptione  dar uma resposta REST de ERRO
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+    public ErroResposta handleUsuarioNaoEncontradoException(UsuarioNaoEncontradoException e) {
+        return ErroResposta.validacao("Usuario não encontrado!", List.of(new ErroCampo("Usuario", e.getMessage())));
+    }
+
+    @ExceptionHandler(ChamadoNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+    public ErroResposta handleChamadoNaoEncontradoException(ChamadoNaoEncontradoException e) {
+        return ErroResposta.validacao("Chamado não encontrado!", List.of(new ErroCampo("Chamado", e.getMessage())));
+    }
+
+
+    @ExceptionHandler(ChamadoFechadoouCanceladoException.class)
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
+    public ErroResposta handleChamadoFechadoouCanceladoException(ChamadoFechadoouCanceladoException e ) {
+        return ErroResposta.conflito("Este chamado está cancelado/fechado!", List.of(new ErroCampo("Chamado", e.getMessage())));
+    }
+
+    @ExceptionHandler(TransicaoinvalidaException.class)
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
+    public ErroResposta handleTransicaoinvalidaException (TransicaoinvalidaException e ) {
+        return ErroResposta.conflito("Erro na alteração de Status do Chamado", List.of(new ErroCampo("Chamado", e.getMessage())));
+    }
 
     @ExceptionHandler(EmailJaCadastradoException.class) // quando essa exception for lançada, vai vir direto para esse Handler
     @ResponseStatus(HttpStatus.CONFLICT)
@@ -23,7 +47,7 @@ public class GlobalExceptionHandler {
         // eu NÃO retorno um ResponseENtity aqui porque ele é mais usado para resultados bons, tipo 200,201 e afins
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ExceptionHandler(MethodArgumentNotValidException.class) // lançado quando o cliente manda dados que não passam no @Valid do Controller, que faz os DTO'S
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
     public ErroResposta handleMethodArgumentNotValidException (MethodArgumentNotValidException e) {
         List<FieldError> fieldErrors = e.getFieldErrors();

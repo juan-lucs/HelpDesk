@@ -25,24 +25,19 @@ import java.util.UUID;
 
 // TODO: adequar rotas e DTOs de entrada/resposta; consultar chamados no contrato-api.md.
 @RestController
-@RequestMapping("/chamado")
+@RequestMapping("/chamados")
 @RequiredArgsConstructor
 public class ChamadoController {
     private final ChamadoService service;
 
 
-    @PostMapping("/chamado")
+    @PostMapping("/chamados")
     public ResponseEntity<?> criarChamado(@Valid @RequestBody ChamadoDTO c) {
         var chamadoEntidade = c.mapearparaChamado();
-        try {
-            service.criarChamado(chamadoEntidade, c.usuarioCriadorId());
-        } catch (UsuarioNaoEncontradoException e) {
-            var erro = new ErroResposta(HttpStatus.NOT_FOUND.value(), e.getMessage(), List.of());
-            return ResponseEntity.status(erro.status()).body(erro);
-        }
+        service.criarChamado(chamadoEntidade, c.usuarioCriadorId());
 
         URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/chamado/{id}").buildAndExpand(chamadoEntidade.getId()).toUri();
+                .path("/chamados/{id}").buildAndExpand(chamadoEntidade.getId()).toUri();
         return ResponseEntity.created(location).build();
     }
 
