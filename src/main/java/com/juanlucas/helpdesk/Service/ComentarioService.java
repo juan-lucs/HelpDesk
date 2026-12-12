@@ -29,9 +29,9 @@ public class ComentarioService {
 
     // TODO: registrar comentário no histórico na mesma transação; consultar comentários no contrato-api.md.
     @Transactional
-    public void criarComentario(ComentariosChamado com, String idChamado, String idAutor) throws ChamadoNaoEncontradoException{
-        var chamado = repositoryChamado.findById(UUID.fromString(idChamado)).orElseThrow(() -> new ChamadoNaoEncontradoException("Chamado não existe!"));
-        var Autor = repositoryUsuario.findById(UUID.fromString(idAutor)).orElseThrow( () -> new UsuarioNaoEncontradoException("Usuario não encontrado!"));
+    public void criarComentario(ComentariosChamado com, UUID idChamado, UUID idAutor) throws ChamadoNaoEncontradoException{
+        var chamado = repositoryChamado.findById(idChamado).orElseThrow(() -> new ChamadoNaoEncontradoException("Chamado não existe!"));
+        var Autor = repositoryUsuario.findById(idAutor).orElseThrow( () -> new UsuarioNaoEncontradoException("Usuario não encontrado!"));
         if ( (repositoryChamado.verificarStatusChamado(chamado.getId()) == StatusChamado.FECHADO) || repositoryChamado.verificarStatusChamado(chamado.getId()) == StatusChamado.CANCELADO ) {
             throw new ChamadoFechadoouCanceladoException("Um chamado " + chamado.getStatus() + " não pode receber comentários!");
         }
