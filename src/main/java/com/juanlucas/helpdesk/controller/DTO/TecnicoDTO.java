@@ -1,7 +1,7 @@
 package com.juanlucas.helpdesk.controller.DTO;
 
-import com.juanlucas.helpdesk.Enum.EspecialidadeEnum;
-import com.juanlucas.helpdesk.Model.Entity.Tecnico;
+import com.juanlucas.helpdesk.enums.EspecialidadeEnum;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,7 +1,7 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.Service.UsuarioService;
+import com.juanlucas.helpdesk.model.entity.Usuario;
+import com.juanlucas.helpdesk.service.UsuarioService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

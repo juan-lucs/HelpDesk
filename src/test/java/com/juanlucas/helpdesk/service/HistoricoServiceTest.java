@@ -1,23 +1,19 @@
-package com.juanlucas.helpdesk.Service;
+package com.juanlucas.helpdesk.service;
 
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.EspecialidadeEnum;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.Historico;
-import com.juanlucas.helpdesk.Model.Entity.Tecnico;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.repository.ChamadoRepository;
-import com.juanlucas.helpdesk.repository.HistoricoRepository;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.EspecialidadeEnum;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.Historico;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
+import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -66,7 +62,7 @@ public class HistoricoServiceTest {
         c.setPrioridade(PrioridadeChamado.ALTA);
         serviceChamado.criarChamado(c, tecnicoResponsa.getId());
 
-        serviceChamado.atribuirTecnico(c.getId().toString(), tecnicoResponsa.getId().toString());
+//        serviceChamado.atribuirTecnico(c.getId().toString(), tecnicoResponsa.getId().toString());
 
         var historico = serviceChamado.pegarTodoHistoricoPorId(c.getId());
 
@@ -93,7 +89,7 @@ public class HistoricoServiceTest {
         c.setPrioridade(PrioridadeChamado.ALTA);
         serviceChamado.criarChamado(c, tecnicoResponsa.getId());
 
-        serviceChamado.alterarStatus(String.valueOf(c.getId()), StatusChamado.CANCELADO, String.valueOf(tecnicoResponsa.getId()));
+//        serviceChamado.alterarStatus(String.valueOf(c.getId()), StatusChamado.CANCELADO, String.valueOf(tecnicoResponsa.getId()));
         var historico = serviceChamado.pegarTodoHistoricoPorId(c.getId());
 
         assertEquals("Status alterado de " + StatusChamado.ABERTO

@@ -1,21 +1,17 @@
-package com.juanlucas.helpdesk.Service;
+package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Exception.ChamadoFechadoouCanceladoException;
-import com.juanlucas.helpdesk.Exception.ChamadoNaoEncontradoException;
-import com.juanlucas.helpdesk.Exception.UsuarioNaoEncontradoException;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.ComentariosChamado;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.exception.ChamadoFechadoouCanceladoException;
+import com.juanlucas.helpdesk.exception.ChamadoNaoEncontradoException;
+import com.juanlucas.helpdesk.exception.UsuarioNaoEncontradoException;
+import com.juanlucas.helpdesk.model.entity.ComentarioChamado;
 import com.juanlucas.helpdesk.repository.ChamadoRepository;
 import com.juanlucas.helpdesk.repository.ComentariosChamadoRepository;
-import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,7 +25,7 @@ public class ComentarioService {
 
     // TODO: registrar comentário no histórico na mesma transação; consultar comentários no contrato-api.md.
     @Transactional
-    public void criarComentario(ComentariosChamado com, UUID idChamado, UUID idAutor) throws ChamadoNaoEncontradoException{
+    public void criarComentario(ComentarioChamado com, UUID idChamado, UUID idAutor) throws ChamadoNaoEncontradoException{
         var chamado = repositoryChamado.findById(idChamado).orElseThrow(() -> new ChamadoNaoEncontradoException("Chamado não existe!"));
         var Autor = repositoryUsuario.findById(idAutor).orElseThrow( () -> new UsuarioNaoEncontradoException("Usuario não encontrado!"));
         if ( (repositoryChamado.verificarStatusChamado(chamado.getId()) == StatusChamado.FECHADO) || repositoryChamado.verificarStatusChamado(chamado.getId()) == StatusChamado.CANCELADO ) {
@@ -43,7 +39,7 @@ public class ComentarioService {
         // e o comentário também graças ao cascade
     }
 
-    public List<ComentariosChamado> pegarTodos(UUID idChamado) {
+    public List<ComentarioChamado> pegarTodos(UUID idChamado) {
         return repository.findAllById(idChamado);
     }
 }

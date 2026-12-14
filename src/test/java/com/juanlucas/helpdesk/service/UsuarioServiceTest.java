@@ -1,9 +1,9 @@
-package com.juanlucas.helpdesk.Service;
+package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.Enum.EspecialidadeEnum;
-import com.juanlucas.helpdesk.Exception.EmailJaCadastradoException;
-import com.juanlucas.helpdesk.Model.Entity.Tecnico;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
+import com.juanlucas.helpdesk.enums.EspecialidadeEnum;
+import com.juanlucas.helpdesk.exception.EmailJaCadastradoException;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
+import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

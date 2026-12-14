@@ -1,11 +1,9 @@
-package com.juanlucas.helpdesk.Model.Entity;
+package com.juanlucas.helpdesk.model.entity;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -43,7 +41,7 @@ public class Chamado {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusChamado Status = StatusChamado.ABERTO;
+    private StatusChamado status = StatusChamado.ABERTO;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -72,7 +70,7 @@ public class Chamado {
     // Mesma lógica do histórico: os comentários dependem do chamado,
     // então nascem, mudam e morrem junto com ele.
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY, mappedBy = "chamadoDono")
-    private List<ComentariosChamado> comentarios = new ArrayList<>();
+    private List<ComentarioChamado> comentarios = new ArrayList<>();
 
     @CreatedDate
     @Column(nullable = false, updatable = false)

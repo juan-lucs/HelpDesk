@@ -1,14 +1,14 @@
-package com.juanlucas.helpdesk.Service;
+package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.EspecialidadeEnum;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Exception.ChamadoFechadoouCanceladoException;
-import com.juanlucas.helpdesk.Exception.ChamadocomTecnicojaResponsavelException;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.Tecnico;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.EspecialidadeEnum;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.exception.ChamadoFechadoouCanceladoException;
+import com.juanlucas.helpdesk.exception.ChamadocomTecnicojaResponsavelException;
+import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
+import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.repository.ChamadoRepository;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;

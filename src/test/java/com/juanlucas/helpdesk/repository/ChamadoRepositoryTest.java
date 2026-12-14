@@ -1,19 +1,15 @@
 package com.juanlucas.helpdesk.repository;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.Service.ChamadoService;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.Usuario;
+import com.juanlucas.helpdesk.service.ChamadoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.UUID;
 

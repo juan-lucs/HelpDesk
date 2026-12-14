@@ -1,4 +1,4 @@
-package com.juanlucas.helpdesk.Exception;
+package com.juanlucas.helpdesk.exception;
 
 public class EmailJaCadastradoException extends RuntimeException {
     public EmailJaCadastradoException(String s) {

@@ -1,9 +1,6 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.ComentariosChamado;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.Service.ComentarioService;
+import com.juanlucas.helpdesk.service.ComentarioService;
 import com.juanlucas.helpdesk.controller.DTO.ComentarioDTO;
 import com.juanlucas.helpdesk.controller.DTO.ComentarioRetornoDTO;
 import jakarta.validation.Valid;

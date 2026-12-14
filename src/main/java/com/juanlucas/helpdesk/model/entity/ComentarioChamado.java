@@ -1,4 +1,4 @@
-package com.juanlucas.helpdesk.Model.Entity;
+package com.juanlucas.helpdesk.model.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -16,13 +16,13 @@ import java.util.UUID;
 @Setter
 @ToString
 @EntityListeners(AuditingEntityListener.class)
-public class ComentariosChamado {
+public class ComentarioChamado {
     @Id
     @GeneratedValue
     private UUID id;
 
     @ManyToOne // o mesmo Usuario pode fazer vários comentários
-    private Usuario Autor;
+    private Usuario autor;
 
     @Column(length = 1000, nullable = false)
     private String conteudo;

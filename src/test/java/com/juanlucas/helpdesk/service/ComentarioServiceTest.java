@@ -1,12 +1,12 @@
-package com.juanlucas.helpdesk.Service;
+package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Exception.ChamadoFechadoouCanceladoException;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.ComentariosChamado;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.exception.ChamadoFechadoouCanceladoException;
+import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.ComentarioChamado;
+import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.repository.ChamadoRepository;
 import com.juanlucas.helpdesk.repository.ComentariosChamadoRepository;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
@@ -58,13 +58,13 @@ class ComentarioServiceTest {
         var chamado = criarChamado(usuario); // AMBOS VÃO CONTINUAR NO DETACHE POR CONTA DO TRANSACTIONAL, MAS ELE NÃO ESTÁ AQUI SÓ POR ISSO
 
 
-        var comentario = new ComentariosChamado();
+        var comentario = new ComentarioChamado();
         comentario.setConteudo("Teste Conteudo");
 
         service.criarComentario(comentario, chamado.getId(), usuario.getId());
 
 //        Chamado chamadoAtualizado = repositoryChamado.findById(chamado.getId()).orElseThrow();
-        ComentariosChamado comentarioSalvo = chamado.getComentarios().stream()
+        ComentarioChamado comentarioSalvo = chamado.getComentarios().stream()
                 .findFirst()
                 .orElseThrow();
 
@@ -83,7 +83,7 @@ class ComentarioServiceTest {
         var chamado = criarChamado(usuario);
         chamado.setStatus(StatusChamado.FECHADO);
 
-        var comentario = new ComentariosChamado();
+        var comentario = new ComentarioChamado();
         comentario.setConteudo("Teste Conteudo");
 
         assertThrows(ChamadoFechadoouCanceladoException.class, () -> service.criarComentario(comentario, chamado.getId(), usuario.getId()));

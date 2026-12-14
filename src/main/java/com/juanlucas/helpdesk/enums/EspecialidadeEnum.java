@@ -1,4 +1,4 @@
-package com.juanlucas.helpdesk.Enum;
+package com.juanlucas.helpdesk.enums;
 
 public enum EspecialidadeEnum {
     HARDWARE,
