@@ -1,8 +1,8 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.enuma.CategoriaChamado;
-import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import com.juanlucas.helpdesk.service.ChamadoService;
 import com.juanlucas.helpdesk.controller.DTO.ChamadoDTO;
 import jakarta.validation.Valid;

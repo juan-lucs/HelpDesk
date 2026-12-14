@@ -25,7 +25,6 @@ public class Usuario {
     private UUID id;
     @Column( nullable = false, length = 100)
     private String nome;
-    @NotBlank(message = "O email não deve ser nulo") // DataIntegrityViolationException se o email for repetido!
     @Column(nullable = false, length = 150)
     private String email;   // do jeito que o usuário digitou
     @Column(nullable = false, unique = true, length = 150)

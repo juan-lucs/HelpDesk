@@ -1,8 +1,8 @@
 package com.juanlucas.helpdesk.model.entity;
 
-import com.juanlucas.helpdesk.enuma.CategoriaChamado;
-import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

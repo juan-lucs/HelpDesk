@@ -1,8 +1,9 @@
 package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.enuma.CategoriaChamado;
-import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado.*;
 import com.juanlucas.helpdesk.exception.*;
 import com.juanlucas.helpdesk.model.entity.Chamado;
 import com.juanlucas.helpdesk.model.entity.Historico;
@@ -19,7 +20,8 @@ import java.time.LocalTime;
 import java.util.*;
 import jakarta.persistence.criteria.Predicate;
 
-import static com.juanlucas.helpdesk.enuma.StatusChamado.CANCELADO;
+import static com.juanlucas.helpdesk.enums.StatusChamado.CANCELADO;
+
 
 @Service
 @RequiredArgsConstructor
@@ -154,7 +156,7 @@ public class ChamadoService {
         var autorDaAlteracao = repositoryUsuario.findById(idAutorDaAlteracao).orElseThrow(() -> new UsuarioNaoEncontradoException("AUTOR DA MUDANÇA DE STATUS NÃO ENCONTRADO!"));
         if ( !(chamado.getStatus().alteracao(statusNovo)) ) {
             throw new TransicaoInvalidaException("Um chamado " + chamado.getStatus() + " Não pode ser alterado para " + statusNovo);
-        } else if (chamado.getTecnicoResponsavel() == null && !(statusNovo == StatusChamado.CANCELADO)) {
+        } else if (chamado.getTecnicoResponsavel() == null && !(statusNovo == CANCELADO)) {
             throw new TransicaoInvalidaException("Um chamado sem Tecnico responsável não pode mudar de estado!");
         }
         var statusAnterior = chamado.getStatus();

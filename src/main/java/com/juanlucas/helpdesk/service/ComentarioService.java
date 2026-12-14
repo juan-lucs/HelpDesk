@@ -1,6 +1,6 @@
 package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import com.juanlucas.helpdesk.exception.ChamadoFechadoouCanceladoException;
 import com.juanlucas.helpdesk.exception.ChamadoNaoEncontradoException;
 import com.juanlucas.helpdesk.exception.UsuarioNaoEncontradoException;

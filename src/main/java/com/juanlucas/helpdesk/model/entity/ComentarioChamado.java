@@ -31,7 +31,7 @@ public class ComentarioChamado {
     @Column(nullable = false)
     private LocalDateTime dataComentario;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "chamado_id", nullable = false)
     private Chamado chamadoDono;
 }

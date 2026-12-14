@@ -17,11 +17,9 @@ import java.util.List;
 @Entity
 // @Table(name = "tecnico")
 public class Tecnico extends Usuario{
-    @NotNull(message = "A especialidade do Tecnico é obrigatória!")
     @Enumerated(EnumType.STRING)
     @Column()
     private EspecialidadeEnum especialidade;
-    @JsonIgnore // TODO: migrar para DTO
     @OneToMany(mappedBy = "tecnicoResponsavel")
     private List<Chamado> chamadosEncarregados = new ArrayList<>();
 
