@@ -1,25 +1,18 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Exception.UsuarioNaoEncontradoException;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Service.ChamadoService;
+import com.juanlucas.helpdesk.enuma.CategoriaChamado;
+import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
+import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.service.ChamadoService;
 import com.juanlucas.helpdesk.controller.DTO.ChamadoDTO;
-import com.juanlucas.helpdesk.controller.DTO.ErroCampo;
-import com.juanlucas.helpdesk.controller.DTO.ErroResposta;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -64,13 +57,13 @@ public class ChamadoController {
     }
 
     @PatchMapping("/atribuirTecnicoChamado")
-    public ResponseEntity<Void> atribuirTecnico(@RequestParam String idChamado, String idTecnico) {
+    public ResponseEntity<Void> atribuirTecnico(@RequestParam UUID idChamado, UUID idTecnico) {
         service.atribuirTecnico(idChamado, idTecnico);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/alterarStatus/{id}")
-    public ResponseEntity<Void> alterarStatus(@PathVariable("id") String idChamado, String statusNovo, String idAutorDaAlteracao) {
+    public ResponseEntity<Void> alterarStatus(@PathVariable("id") UUID idChamado, String statusNovo, UUID idAutorDaAlteracao) {
         service.alterarStatus(idChamado, StatusChamado.valueOf(statusNovo),idAutorDaAlteracao);
         return ResponseEntity.noContent().build();
     }

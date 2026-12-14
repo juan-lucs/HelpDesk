@@ -1,8 +1,7 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.Exception.EmailJaCadastradoException;
-import com.juanlucas.helpdesk.Service.UsuarioService;
-import com.juanlucas.helpdesk.controller.DTO.ErroResposta;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
+import com.juanlucas.helpdesk.service.UsuarioService;
 import com.juanlucas.helpdesk.controller.DTO.TecnicoDTO;
 import com.juanlucas.helpdesk.controller.DTO.UsuarioDTO;
 import jakarta.validation.Valid;
@@ -43,36 +42,15 @@ public class UsuarioController {
         }
 
     @GetMapping("{id}")
-    public ResponseEntity<?> pegarPorIdUsuario(@PathVariable("id") String id) {
-        var idUser = UUID.fromString(id);
-            return service.pegarPorId(idUser)
-                    .map(usuario -> new UsuarioDTO(usuario.getId(), usuario.getNome(), usuario.getEmail()))
-
-                    // IMPORTANTE, ELE AINDA É UM OPTIONAL APÓS O PRIMEIRO .MAP, PORQUE O .MAP RETORNA UM OPTIONAL.
-                    // A DIFERENÇA É QUE AGORA ELE É UM OPTIONAL<UsuarioDTO>, não um Optional<Usuario>
-
-                    .map(dto -> ResponseEntity.ok(dto))
-                    .orElseGet(() -> ResponseEntity.notFound().build()); // aqui o valor dentro do optional de DTO, de cima é devolvido, ou vira NOTFOUND()
-
-            // nomes antes do -> são PARÂMETROS de uma expressão lambda.
-            // Eles RECEBEM o valor que será usado no código depois da seta.
+    public ResponseEntity<?> pegarPorIdUsuario(@PathVariable("id") UUID id) {
+        var user = service.pegarPorId(id);
+        return ResponseEntity.ok(new UsuarioDTO(user.getId(), user.getNome(), user.getEmail()));
     }
 
     @GetMapping("/tecnicos/{id}")
-    public ResponseEntity<TecnicoDTO> pegarPorIdTecnico(@PathVariable("id") String id) {
-        var idTec = UUID.fromString(id);
-
-        return service.pegarTecnicoPorId(idTec)
-                .map(tecnico -> new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(), tecnico.getEspecialidade()))
-
-                // IMPORTANTE, ELE AINDA É UM OPTIONAL APÓS O PRIMEIRO .MAP, PORQUE O .MAP RETORNA UM OPTIONAL.
-                // A DIFERENÇA É QUE AGORA ELE É UM OPTIONAL<UsuarioDTO>, não um Optional<Usuario>
-
-                .map(dto -> ResponseEntity.ok(dto))
-                .orElseGet(() -> ResponseEntity.notFound().build()); // aqui o valor dentro do optional de cima é pego, ou vira NOTFOUND()
-
-        // nomes antes do -> são PARÂMETROS de uma expressão lambda.
-        // Eles RECEBEM o valor que será usado no código depois da seta.
+    public ResponseEntity<?> pegarPorIdTecnico(@PathVariable("id") UUID id) {
+        Tecnico tecnico = service.pegarPorIdTecnico(id);
+        return ResponseEntity.ok(new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(),tecnico.getEspecialidade()));
     }
 
 }
