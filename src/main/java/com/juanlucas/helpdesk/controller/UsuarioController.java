@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 // TODO: revisar erros, validação e rotas; consultar usuários e técnicos no contrato-api.md.
@@ -53,4 +54,19 @@ public class UsuarioController {
         return ResponseEntity.ok(new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(),tecnico.getEspecialidade()));
     }
 
+    @GetMapping
+    public ResponseEntity<List<UsuarioDTO>> listarTodosUsuarios() {
+        List<UsuarioDTO> usuarios = service.listarTodosUsuarios().stream()
+                .map(usuario -> (new UsuarioDTO(usuario.getId(), usuario.getNome(), usuario.getEmail())))
+                .toList();
+        return ResponseEntity.ok(usuarios);
+    }
+
+    @GetMapping("/tecnicos")
+    public ResponseEntity<List<TecnicoDTO>> listarTodosTecnicos() {
+        List<TecnicoDTO> tec= service.listarTodosTecnicos().stream()
+                .map(tecnico -> (new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(), tecnico.getEspecialidade())))
+                .toList();
+        return ResponseEntity.ok(tec);
+    }
 }

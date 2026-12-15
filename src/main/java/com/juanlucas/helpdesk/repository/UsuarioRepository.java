@@ -18,8 +18,9 @@ Optional<Tecnico> findTecnicoByid(@Param("id") UUID id);
 Optional<Usuario> findUsuarioByid(@Param("id") UUID id);
 
 @Query("SELECT u FROM Usuario u WHERE TYPE(u) = Tecnico")
-List<Tecnico> buscarTecnicos();
-
+List<Tecnico> findAllTecnico();
 boolean existsByEmailNormalizado(String email);
+@Query("SELECT u FROM Usuario u WHERE TYPE(u) = Usuario")
+List<Usuario> findAllUsuario();
 }
 
