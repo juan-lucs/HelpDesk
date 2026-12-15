@@ -1,8 +1,8 @@
 package com.juanlucas.helpdesk.service;
 
-import com.juanlucas.helpdesk.enuma.CategoriaChamado;
-import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import com.juanlucas.helpdesk.exception.ChamadoFechadoouCanceladoException;
 import com.juanlucas.helpdesk.model.entity.Chamado;
 import com.juanlucas.helpdesk.model.entity.ComentarioChamado;

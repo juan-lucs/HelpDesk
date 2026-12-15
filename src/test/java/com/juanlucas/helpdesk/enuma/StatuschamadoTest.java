@@ -1,4 +1,4 @@
-package com.juanlucas.helpdesk.enuma;
+package com.juanlucas.helpdesk.enums;
 
 import org.junit.jupiter.api.Test;
 

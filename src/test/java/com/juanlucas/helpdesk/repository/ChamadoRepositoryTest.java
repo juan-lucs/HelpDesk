@@ -1,8 +1,8 @@
 package com.juanlucas.helpdesk.repository;
 
-import com.juanlucas.helpdesk.enuma.CategoriaChamado;
-import com.juanlucas.helpdesk.enuma.PrioridadeChamado;
-import com.juanlucas.helpdesk.enuma.StatusChamado;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import com.juanlucas.helpdesk.model.entity.Chamado;
 import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.service.ChamadoService;
