@@ -35,9 +35,8 @@ public class ChamadoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ChamadoDTO> obterDetalhes(@PathVariable String id) {
-        var idChamado = UUID.fromString(id);
-        return service.pegarPorId(UUID.fromString(id))
+    public ResponseEntity<ChamadoDTO> obterDetalhes(@PathVariable UUID id) {
+        return service.pegarPorId(id)
                 .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(), chamado.getId()))
                 .map(dto -> ResponseEntity.ok(dto))
                 .orElseGet(() -> ResponseEntity.notFound().build());
