@@ -28,6 +28,11 @@ public class GlobalExceptionHandler {
     }
 
 
+    @ExceptionHandler(ChamadocomTecnicojaResponsavelException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErroResposta handlerChamadocomTecnicojaResponsavelException(ChamadocomTecnicojaResponsavelException e ){
+        return ErroResposta.conflito("Este chamado já possui técnico atribuíto!", List.of(new ErroCampo("Chamado", e.getMessage())));
+    }
     @ExceptionHandler(ChamadoFechadoouCanceladoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErroResposta handleChamadoFechadoouCanceladoException(ChamadoFechadoouCanceladoException e ) {
