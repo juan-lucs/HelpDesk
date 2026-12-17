@@ -2,10 +2,13 @@ package com.juanlucas.helpdesk.controller.DTO;
 
 import com.juanlucas.helpdesk.enums.CategoriaChamado;
 import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
 import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record ChamadoDTO(
@@ -19,6 +22,9 @@ public record ChamadoDTO(
         PrioridadeChamado prioridade,
         @NotNull(message = "O chamado precisa ter um Criador válido!")
         UUID usuarioCriadorId,
+        StatusChamado status,
+        LocalDateTime dataCriacao,
+        UUID tecnicoResponsavelId,
         UUID idChamado) {
     public Chamado mapearparaChamado() {
         var c = new Chamado();

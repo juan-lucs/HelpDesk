@@ -24,7 +24,7 @@ public class ChamadoController {
     private final ChamadoService service;
 
 
-    @PostMapping("/chamados")
+    @PostMapping()
     public ResponseEntity<?> criarChamado(@Valid @RequestBody ChamadoDTO c) {
         var chamadoEntidade = c.mapearparaChamado();
         service.criarChamado(chamadoEntidade, c.usuarioCriadorId());
@@ -37,7 +37,7 @@ public class ChamadoController {
     @GetMapping("/{id}")
     public ResponseEntity<ChamadoDTO> obterDetalhes(@PathVariable UUID id) {
         return service.pegarPorId(id)
-                .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(), chamado.getId()))
+                .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(),chamado.getStatus(),chamado.getDataCriacao(), chamado.getTecnicoResponsavel().map(tecId -> (tecId.getId())).orElse(null),chamado.getId()))
                 .map(dto -> ResponseEntity.ok(dto))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -50,7 +50,7 @@ public class ChamadoController {
                                  @RequestParam(required = false) UUID idCriador,
                                  @RequestParam(required = false) UUID idTecnico) {
         List<ChamadoDTO> chamados = service.filtrar(titulo, categoria, prioridade, dataCriacao, idCriador, idTecnico).stream()
-        .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(), chamado.getId()))
+        .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(),chamado.getStatus(),chamado.getDataCriacao(),chamado.getTecnicoResponsavel().map(tecId -> (tecId.getId())).orElse(null),chamado.getId()))
         .toList();
         return ResponseEntity.ok(chamados);
     }
