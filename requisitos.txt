@@ -17,7 +17,7 @@ RF08	Visualizar detalhes completos do chamado	🟡 Parcial	               O endp
 
 RF09	Atribuir técnico ao chamado	✅ Pronto	                               O técnico é associado, o status muda para EM_ATENDIMENTO e a atribuição é registrada no histórico.
 
-RF10	Controlar fluxo de status do chamado	🟡 Parcial	                   Existem regras de transição, mas não existe o status RESOLVIDO. Além disso, o chamado pode voltar de FECHADO para EM_ATENDIMENTO, contrariando o exemplo original.
+
 
 RF11	Permitir comentários de usuários e técnicos	🟡 Parcial	               O serviço permite comentários e bloqueia chamados fechados/cancelados. Porém, o controller possui dois @RequestBody, o que impede o uso correto da API.
 

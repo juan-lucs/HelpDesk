@@ -1,11 +1,11 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.Enum.CategoriaChamado;
-import com.juanlucas.helpdesk.Enum.PrioridadeChamado;
-import com.juanlucas.helpdesk.Enum.StatusChamado;
-import com.juanlucas.helpdesk.Model.Entity.Chamado;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.Service.ChamadoService;
+import com.juanlucas.helpdesk.enums.CategoriaChamado;
+import com.juanlucas.helpdesk.enums.PrioridadeChamado;
+import com.juanlucas.helpdesk.enums.StatusChamado;
+import com.juanlucas.helpdesk.model.entity.Chamado;
+import com.juanlucas.helpdesk.model.entity.Usuario;
+import com.juanlucas.helpdesk.service.ChamadoService;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;

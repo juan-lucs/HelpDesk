@@ -1,6 +1,6 @@
 package com.juanlucas.helpdesk.controller.DTO;
 
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
+import com.juanlucas.helpdesk.model.entity.Usuario;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 

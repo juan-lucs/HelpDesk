@@ -1,15 +1,13 @@
 package com.juanlucas.helpdesk.repository;
 
-import com.juanlucas.helpdesk.Exception.EmailJaCadastradoException;
-import com.juanlucas.helpdesk.Model.Entity.Tecnico;
-import com.juanlucas.helpdesk.Model.Entity.Usuario;
-import com.juanlucas.helpdesk.Service.UsuarioService;
+import com.juanlucas.helpdesk.exception.EmailJaCadastradoException;
+import com.juanlucas.helpdesk.model.entity.Tecnico;
+import com.juanlucas.helpdesk.model.entity.Usuario;
+import com.juanlucas.helpdesk.service.UsuarioService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.UUID;
 
 import java.util.UUID;
 
