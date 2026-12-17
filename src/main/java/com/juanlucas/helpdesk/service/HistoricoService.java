@@ -63,7 +63,7 @@ public class HistoricoService {
     // Regra de negócio: Toda atribuição de técnico deve ser registrada no histórico
     @Transactional
     public void registrarAtribuicaoTecnico(Chamado chamado) {
-        var tecnico = chamado.getTecnicoResponsavel();
+        var tecnico = chamado.getTecnicoResponsavel().get();
         String descricao = "Chamado atribuído ao técnico " + tecnico.getNome();
         registrarHistorico(chamado, tecnico, descricao);
     }

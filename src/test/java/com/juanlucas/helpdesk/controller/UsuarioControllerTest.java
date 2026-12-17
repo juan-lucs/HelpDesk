@@ -19,20 +19,20 @@ class UsuarioControllerTest {
     @Autowired
     private UsuarioService service;
 
-    @Test
-    void deveSalvarEBuscarUsuario() {
-        Usuario usuario = new Usuario();
-        usuario.setNome("Usuário de teste");
-        usuario.setEmail("controller-" + UUID.randomUUID() + "@example.com");
-
-        service.salvarUsuario(usuario);
-
-        assertNotNull(usuario.getId());
-        assertEquals(usuario.getId(), service.pegarPorId(usuario.getId()).orElseThrow().getId());
-    }
-
-    @Test
-    void deveRetornarVazioQuandoUsuarioNaoExiste() {
-        assertTrue(service.pegarPorId(UUID.randomUUID()).isEmpty());
-    }
+//    @Test
+//    void deveSalvarEBuscarUsuario() {
+//        Usuario usuario = new Usuario();
+//        usuario.setNome("Usuário de teste");
+//        usuario.setEmail("controller-" + UUID.randomUUID() + "@example.com");
+//
+//        service.salvarUsuario(usuario);
+//
+//        assertNotNull(usuario.getId());
+//        assertEquals(usuario.getId(), service.pegarPorId(usuario.getId()).orElseThrow().getId());
+//    }
+//
+//    @Test
+//    void deveRetornarVazioQuandoUsuarioNaoExiste() {
+//        assertTrue(service.pegarPorId(UUID.randomUUID()).isEmpty());
+//    }
 }

@@ -13,6 +13,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Entity
@@ -54,6 +55,10 @@ public class Chamado {
     @JoinColumn(name = "tecnico_id")
     @ManyToOne
     private Tecnico tecnicoResponsavel;
+
+    public Optional<Tecnico> getTecnicoResponsavel() {
+        return Optional.ofNullable(this.tecnicoResponsavel);
+    }
 
 
     // UM chamado tem MUITOS históricos.

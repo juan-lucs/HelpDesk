@@ -138,13 +138,13 @@ public class ChamadoService {
         var tecnico = repositoryUsuario.findTecnicoByid(idTecnico)
                 .orElseThrow(() -> new RuntimeException("Técnico não encontrado!"));
 
-        if (chamado.getTecnicoResponsavel() != null) { // Verifica se o chamado já tem um técnico, se não for null ele dá erro, se for null ele passa reto
+        chamado.getTecnicoResponsavel().ifPresent((tec) -> {
             throw new ChamadocomTecnicojaResponsavelException("Este chamado já possuí um Tecnico responsável");
-        }
+        });
         if (chamado.getStatus() == StatusChamado.FECHADO || chamado.getStatus() == CANCELADO) {
-            throw new ChamadoFechadoouCanceladoException("Um chamado " + chamado.getStatus() + " não pode ter Tecnicos atribuidos!");
-        }
-        chamado.setTecnicoResponsavel(tecnico);
+                throw new ChamadoFechadoouCanceladoException("Um chamado " + chamado.getStatus() + " não pode ter Tecnicos atribuidos!");
+            }
+        chamado.setTecnicoResponsavel(tecnico);  // eu preciso salvar aqui, porque para salvar no histórico ele acessa o atributo tecnico
         repositoryChamado.save(chamado);
         serviceHistorico.registrarAtribuicaoTecnico(chamado);
         alterarStatus(idChamado, StatusChamado.EM_ATENDIMENTO, idTecnico);
@@ -156,7 +156,7 @@ public class ChamadoService {
         var autorDaAlteracao = repositoryUsuario.findById(idAutorDaAlteracao).orElseThrow(() -> new UsuarioNaoEncontradoException("AUTOR DA MUDANÇA DE STATUS NÃO ENCONTRADO!"));
         if ( !(chamado.getStatus().alteracao(statusNovo)) ) {
             throw new TransicaoInvalidaException("Um chamado " + chamado.getStatus() + " Não pode ser alterado para " + statusNovo);
-        } else if (chamado.getTecnicoResponsavel() == null && !(statusNovo == CANCELADO)) {
+        } else if (!chamado.getTecnicoResponsavel().isPresent() && !(statusNovo == CANCELADO)) {
             throw new TransicaoInvalidaException("Um chamado sem Tecnico responsável não pode mudar de estado!");
         }
         var statusAnterior = chamado.getStatus();
