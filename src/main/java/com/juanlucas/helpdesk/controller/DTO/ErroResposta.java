@@ -17,4 +17,8 @@ public record ErroResposta(int status, String mensagem, List<ErroCampo> erros) {
     public static ErroResposta validacao(String mensagem, List<ErroCampo> erros) {
         return new ErroResposta(422, mensagem, erros);
     }
+
+    public static ErroResposta naoEntrado(String mensagem, List<ErroCampo> erros) {
+        return new ErroResposta(HttpStatus.NOT_FOUND.value(), mensagem, erros);
+    }
 }

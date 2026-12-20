@@ -18,13 +18,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UsuarioNaoEncontradoException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErroResposta handleUsuarioNaoEncontradoException(UsuarioNaoEncontradoException e) {
-        return ErroResposta.validacao("Usuario não encontrado!", List.of(new ErroCampo("Usuario", e.getMessage())));
+        return ErroResposta.naoEntrado("Usuario não encontrado!", List.of(new ErroCampo("Usuario", e.getMessage())));
     }
 
     @ExceptionHandler(ChamadoNaoEncontradoException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErroResposta handleChamadoNaoEncontradoException(ChamadoNaoEncontradoException e) {
-        return ErroResposta.validacao("Chamado não encontrado!", List.of(new ErroCampo("Chamado", e.getMessage())));
+        return ErroResposta.naoEntrado("Chamado não encontrado!", List.of(new ErroCampo("Chamado", e.getMessage())));
     }
 
 
