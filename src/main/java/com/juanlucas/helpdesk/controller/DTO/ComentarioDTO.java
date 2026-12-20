@@ -8,8 +8,7 @@ import java.util.UUID;
 public record ComentarioDTO(
         @NotBlank(message = "O comentário precisa ter um Criador válido!")
         UUID idAutor,
-                            String conteudo,
-        UUID idChamado) {
+        String conteudo) {
     public ComentarioChamado mapearparaChamado() {
         var c = new ComentarioChamado();
         c.setConteudo(conteudo);

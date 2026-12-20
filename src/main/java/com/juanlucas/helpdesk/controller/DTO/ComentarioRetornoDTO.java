@@ -1,4 +1,6 @@
 package com.juanlucas.helpdesk.controller.DTO;
 
-public record ComentarioRetornoDTO(String nomeAutor, String conteudo) {
+import java.time.LocalDateTime;
+
+public record ComentarioRetornoDTO(String nomeAutor, String conteudo, LocalDateTime data) {
 }

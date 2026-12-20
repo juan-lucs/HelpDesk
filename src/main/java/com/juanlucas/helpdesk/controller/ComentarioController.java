@@ -15,26 +15,27 @@ import java.util.UUID;
 
 // TODO: adequar rota e expor consultas; consultar comentários no contrato-api.md.
 @RestController
-@RequestMapping("/comentarios")
+@RequestMapping("/chamados")
 @RequiredArgsConstructor
 public class ComentarioController {
     private final ComentarioService service;
 
-    @PostMapping()
-    public ResponseEntity<Void> criarComentario(@Valid @RequestBody ComentarioDTO dto) {
+    @PostMapping("/{idChamado}/comentarios")
+    public ResponseEntity<Void> criarComentario(@Valid @PathVariable UUID idChamado, @RequestBody ComentarioDTO dto) {
         var comentarioEntidade = dto.mapearparaChamado();
-        service.criarComentario(comentarioEntidade, dto.idChamado(), dto.idAutor());
+        service.criarComentario(comentarioEntidade, idChamado, dto.idAutor());
 
         // http://localhost:8080/comentarios/ID DO comentarios QUE FOI CRIADO PELO BANCOOO
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(comentarioEntidade.getId()).toUri();
         return ResponseEntity.created(location).build();
     }
 
-    @GetMapping("/{idChamado}")
+    @GetMapping("/{idChamado}/comentarios")
     public ResponseEntity<List<ComentarioRetornoDTO>> pegarTodos(@PathVariable UUID idChamado) {
         return ResponseEntity.ok(
                 service.pegarTodos(idChamado).stream()
-                .map(comentario -> new ComentarioRetornoDTO(comentario.getAutor().getNome(), comentario.getConteudo()))
-                .toList());
+                .map(comentario -> new ComentarioRetornoDTO(comentario.getAutor().getNome(), comentario.getConteudo(), comentario.getDataComentario()))
+                .toList()
+        );
     }
 }
