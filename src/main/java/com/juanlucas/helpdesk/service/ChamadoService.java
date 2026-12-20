@@ -165,14 +165,25 @@ public class ChamadoService {
         serviceHistorico.registrarAlteracaoStatus(chamado,autorDaAlteracao,statusAnterior,statusNovo);
     }
 
-    public Map<String, Integer> getDashBoard() {
-        var dashBoard = new LinkedHashMap<String, Integer>();
-        dashBoard.put("total: ", repositoryChamado.countAll());
-        dashBoard.put("abertos: ", repositoryChamado.countAllByStatus(StatusChamado.ABERTO));
-        dashBoard.put("abertemAtendimentoos: ", repositoryChamado.countAllByStatus(StatusChamado.EM_ATENDIMENTO));
-        dashBoard.put("aguardandoUsuario: ", repositoryChamado.countAllByStatus(StatusChamado.AGUARDANDO_USUARIO));
-        dashBoard.put("cancelados: ", repositoryChamado.countAllByStatus(StatusChamado.CANCELADO));
-        dashBoard.put("fechados: ", repositoryChamado.countAllByStatus(StatusChamado.FECHADO));
+
+    public LinkedHashMap<String, Long> getDashBoard() {
+        var dashBoard = new LinkedHashMap<String, Long>();
+        var teste = repositoryChamado.countAllByStatus();
+        int total = 0;
+//        for (int i = 0; i < teste.size(); i ++) {
+//            var tamanhoArray = teste.get(i).length;
+//            for (int a = 0; a<tamanhoArray; a++) {                          <-- o que eu tive que fazer pra pénsar em como percorrer esta emrda
+//                System.out.println(teste.get(i)[a].toString());
+//            }
+//        }
+        for (int i = 0; i < teste.size(); i ++) {
+            String titulo = teste.get(i)[0].toString();
+            Long quantidade = (Long) teste.get(i)[1];
+            total += quantidade;
+            dashBoard.put(titulo, quantidade);
+        }
+        dashBoard.put("TOTAL ", (long) total);
+
         return dashBoard;
     }
 
