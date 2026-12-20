@@ -18,4 +18,10 @@ public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpec
 
     @Query("SELECT c.historico FROM Chamado c WHERE c.id = :id")
     Optional<List<Historico>> findByIdComHistorico(@Param("id") UUID id);
+
+    @Query("Select count(c) FROM Chamado c")
+    Integer countAll();
+
+    @Query("SELECT count(c) FROM Chamado c WHERE c.status = :status")
+    Integer countAllByStatus(@Param("status") StatusChamado status);
 }

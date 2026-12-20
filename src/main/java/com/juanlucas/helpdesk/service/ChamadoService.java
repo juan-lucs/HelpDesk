@@ -165,4 +165,16 @@ public class ChamadoService {
         serviceHistorico.registrarAlteracaoStatus(chamado,autorDaAlteracao,statusAnterior,statusNovo);
     }
 
+    public Map<String, Integer> getDashBoard() {
+        var dashBoard = new LinkedHashMap<String, Integer>();
+        dashBoard.put("total: ", repositoryChamado.countAll());
+        dashBoard.put("abertos: ", repositoryChamado.countAllByStatus(StatusChamado.ABERTO));
+        dashBoard.put("abertemAtendimentoos: ", repositoryChamado.countAllByStatus(StatusChamado.EM_ATENDIMENTO));
+        dashBoard.put("aguardandoUsuario: ", repositoryChamado.countAllByStatus(StatusChamado.AGUARDANDO_USUARIO));
+        dashBoard.put("cancelados: ", repositoryChamado.countAllByStatus(StatusChamado.CANCELADO));
+        dashBoard.put("fechados: ", repositoryChamado.countAllByStatus(StatusChamado.FECHADO));
+        return dashBoard;
+    }
+
+
 }
