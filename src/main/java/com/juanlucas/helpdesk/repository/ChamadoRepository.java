@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,9 +20,15 @@ public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpec
     @Query("SELECT c.historico FROM Chamado c WHERE c.id = :id")
     Optional<List<Historico>> findByIdComHistorico(@Param("id") UUID id);
 
-    @Query("Select count(c) FROM Chamado c")
-    Integer countAll();
+    @Query(value =  "SELECT s.status, count(c.status) " +
+                    "FROM (VALUES ('ABERTO'), ('EM_ATENDIMENTO'), ('FECHADO'), ('AGUARDANDO_USUARIO'), ('CANCELADO')) s(status) " +
+            // s(status) é feito para NOMEAR a tabela s e a coluna status,
+            // que eu acabei de criar um esse VALUE
+                    "LEFT JOIN chamado c ON c.status = s.status GROUP BY s.status", nativeQuery = true)
+            // aqui eu faço um LEFT JOIN ligado pelo Status da tabela CHAMADO e pelos status (imaginarios) da tabela provisória que eu criei
+            // EU PROTEJO os valores da tabela imaginária, e conto as repetições de cada tipo de status no COUNT(C.ID)
+    List<Object[]> countAllByStatus();
 
-    @Query("SELECT count(c) FROM Chamado c WHERE c.status = :status")
-    Integer countAllByStatus(@Param("status") StatusChamado status);
+    // TODA ESSA MALUQUICE VEIO DO STACKOVERFLOW, não veio de IA!!!! (eu só pedi pro claude explicar essa tabela provisoria que ele cria, MAS SÓ!!!!)
+    //https://stackoverflow.com/questions/64826410/how-to-keep-0-value-entries-when-doing-count-and-groupby-in-sql-server
 }
