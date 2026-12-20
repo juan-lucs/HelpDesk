@@ -40,6 +40,6 @@ public class ComentarioService {
     }
 
     public List<ComentarioChamado> pegarTodos(UUID idChamado) {
-        return repository.findAllById(idChamado);
+        return repository.findAllByIdSorted(idChamado);
     }
 }
