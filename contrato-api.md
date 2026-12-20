@@ -341,8 +341,6 @@ Sucesso: `200`, ordenado por data/hora crescente e, em empate, ID.
 ]
 ```
 
-`GET /chamados/{id}/comentarios/{comentarioId}` retorna um único objeto nesse mesmo formato, para permitir consultar a URI de criação. Erros das consultas: `400` ou `404`. Comentário pertencente a outro chamado retorna `404`.
-
 ## 11. Histórico — RF13
 
 `GET /chamados/{id}/historico`
