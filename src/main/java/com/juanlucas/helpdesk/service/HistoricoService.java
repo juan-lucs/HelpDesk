@@ -9,6 +9,7 @@ import com.juanlucas.helpdesk.model.entity.Usuario;
 import com.juanlucas.helpdesk.repository.ChamadoRepository;
 import com.juanlucas.helpdesk.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,8 +24,6 @@ public class HistoricoService {
     private final ChamadoRepository repositoryChamado;
     private final UsuarioRepository repositoryUsuario;
 
-    // Método base: cria um registro de histórico e vincula ao chamado
-    // O campo Historico.chamadoDono é o lado que grava a chave estrangeira.
     @Transactional
     public Historico registrarHistorico(Chamado chamado, Usuario autor, String descricao) {
 
@@ -51,8 +50,6 @@ public class HistoricoService {
         return historico;
     }
 
-    // Regra de negócio: Toda abertura de chamado deve ser registrada no histórico
-    // Ex: "10:32 — João abriu o chamado"
     @Transactional
     public void registrarAbertura(Chamado chamado) {
         var autor = chamado.getUsuarioCriador();
@@ -60,7 +57,6 @@ public class HistoricoService {
         registrarHistorico(chamado, autor, descricao);
     }
 
-    // Regra de negócio: Toda atribuição de técnico deve ser registrada no histórico
     @Transactional
     public void registrarAtribuicaoTecnico(Chamado chamado) {
         var tecnico = chamado.getTecnicoResponsavel().get();
@@ -68,30 +64,28 @@ public class HistoricoService {
         registrarHistorico(chamado, tecnico, descricao);
     }
 
-    // Regra de negócio: Toda alteração de status deve ser registrada no histórico
-    // Ex: "11:15 — Status alterado para EM_ATENDIMENTO"
     @Transactional
     public void registrarAlteracaoStatus(Chamado chamado, Usuario autor, StatusChamado statusAnterior, StatusChamado statusNovo) {
         String descricao = "Status alterado de " + statusAnterior + " para " + statusNovo + " por: " + autor.getNome();
         registrarHistorico(chamado, autor, descricao);
     }
 
-    // Regra de negócio: Comentários também geram entrada no histórico (opcional, mas exigido na spec)
-    // Ex: "11:48 — Carlos adicionou um comentário"
     @Transactional
     public Historico registrarComentario(Chamado chamado, Usuario autor) {
         String descricao = autor.getNome() + " adicionou um comentário";
         return registrarHistorico(chamado, autor, descricao);
     }
 
-    // Consulta: histórico consultável através da aplicação (GET /chamados/{id}/historico)
     public List<Historico> buscarHistoricoPorChamado(UUID idChamado) {
         var chamado = repositoryChamado.findById(idChamado)
                 .orElseThrow(() -> new ChamadoNaoEncontradoException("Chamado não encontrado!"));
-        return chamado.getHistorico();
+        var historico = chamado.getHistorico();
+        historico.sort((a, b) -> {
+            if (a.getHoraDaAlteracao().isAfter(b.getHoraDaAlteracao())) return -1;
+            if (a.getHoraDaAlteracao().isBefore(b.getHoraDaAlteracao())) return 1;
+            return 0;
+        });
+        return historico;
     }
 
-    public List<Historico> buscarHistoricoPorChamado(String idChamado) {
-        return buscarHistoricoPorChamado(UUID.fromString(idChamado));
-    }
 }
