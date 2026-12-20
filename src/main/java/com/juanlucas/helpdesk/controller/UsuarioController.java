@@ -16,7 +16,7 @@ import java.util.UUID;
 
 // TODO: revisar erros, validação e rotas; consultar usuários e técnicos no contrato-api.md.
 @RestController
-@RequestMapping("usuarios")
+@RequestMapping("/usuarios")
 @RequiredArgsConstructor
 public class UsuarioController {
     private final UsuarioService service;
