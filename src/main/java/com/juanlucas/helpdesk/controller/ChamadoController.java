@@ -56,13 +56,13 @@ public class ChamadoController {
     }
 
     @PatchMapping("/atribuirTecnicoChamado")
-    public ResponseEntity<Void> atribuirTecnico(@RequestParam UUID idChamado, UUID idTecnico) {
+    public ResponseEntity<Void> atribuirTecnico(@RequestParam UUID idChamado, @RequestParam UUID idTecnico) {
         service.atribuirTecnico(idChamado, idTecnico);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/alterarStatus/{id}")
-    public ResponseEntity<Void> alterarStatus(@PathVariable("id") UUID idChamado, String statusNovo, UUID idAutorDaAlteracao) {
+    public ResponseEntity<Void> alterarStatus(@PathVariable("id") UUID idChamado, @RequestParam String statusNovo,@RequestParam UUID idAutorDaAlteracao) {
         service.alterarStatus(idChamado, StatusChamado.valueOf(statusNovo),idAutorDaAlteracao);
         return ResponseEntity.noContent().build();
     }
