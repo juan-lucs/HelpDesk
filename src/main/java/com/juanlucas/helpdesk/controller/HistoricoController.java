@@ -1,6 +1,7 @@
 package com.juanlucas.helpdesk.controller;
 
-import com.juanlucas.helpdesk.controller.DTO.HistoricoRetornoDTO;
+import com.juanlucas.helpdesk.controller.DTO.HistoricoDTO;
+import com.juanlucas.helpdesk.controller.Mappers.HistoricoMapper;
 import com.juanlucas.helpdesk.service.HistoricoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,11 +19,10 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class HistoricoController {
     private final HistoricoService service;
+    private final HistoricoMapper mapper;
     @GetMapping("/{idChamado}/historico")
-    public ResponseEntity<List<HistoricoRetornoDTO>> pegarTodos(@PathVariable UUID idChamado) {
+    public ResponseEntity<List<HistoricoDTO>> pegarTodos(@PathVariable UUID idChamado) {
         return ResponseEntity.ok(service.buscarHistoricoPorChamado(idChamado).stream().map(
-                historico -> new HistoricoRetornoDTO(Map.of(historico.getAutor().getId(), historico.getAutor().getNome()), historico.getDescricao(), historico.getStatusatual(),historico.getHoraDaAlteracao()))
-                        .toList()
-                );
+                historico -> mapper.toDTO(historico)).toList());
     }
 }

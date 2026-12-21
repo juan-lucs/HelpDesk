@@ -26,12 +26,5 @@ public record ChamadoDTO(
         LocalDateTime dataCriacao,
         UUID tecnicoResponsavelId,
         UUID idChamado) {
-    public Chamado mapearparaChamado() {
-        var c = new Chamado();
-        c.setTitulo(this.titulo);
-        c.setDescricao(this.descricao);
-        c.setCategoria(categoria);
-        c.setPrioridade(prioridade);
-        return c;
-    }
+
 }

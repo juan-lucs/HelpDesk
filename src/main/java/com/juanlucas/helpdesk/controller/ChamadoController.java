@@ -1,5 +1,6 @@
 package com.juanlucas.helpdesk.controller;
 
+import com.juanlucas.helpdesk.controller.Mappers.ChamadoMapper;
 import com.juanlucas.helpdesk.enums.CategoriaChamado;
 import com.juanlucas.helpdesk.enums.PrioridadeChamado;
 import com.juanlucas.helpdesk.enums.StatusChamado;
@@ -22,36 +23,35 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ChamadoController {
     private final ChamadoService service;
-
+    private final ChamadoMapper mapper;
 
     @PostMapping()
-    public ResponseEntity<?> criarChamado(@Valid @RequestBody ChamadoDTO c) {
-        var chamadoEntidade = c.mapearparaChamado();
-        service.criarChamado(chamadoEntidade, c.usuarioCriadorId());
+    public ResponseEntity<?> criarChamado(@Valid @RequestBody ChamadoDTO dto) {
+        var chamado = mapper.toEntity(dto);
+        service.criarChamado(chamado, dto.usuarioCriadorId());
 
-        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/chamados/{id}").buildAndExpand(chamadoEntidade.getId()).toUri();
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath().path("/chamados/{id}").buildAndExpand(chamado.getId()).toUri();
         return ResponseEntity.created(location).build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ChamadoDTO> obterDetalhes(@PathVariable UUID id) {
         return service.pegarPorId(id)
-                .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(),chamado.getStatus(),chamado.getDataCriacao(), chamado.getTecnicoResponsavel().map(tecId -> (tecId.getId())).orElse(null),chamado.getId()))
-                .map(dto -> ResponseEntity.ok(dto))
+                .map((chamado) -> (mapper.toDTO(chamado)))
+                .map(dto -> (ResponseEntity.ok(dto)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/filtro")
     public ResponseEntity<List<ChamadoDTO>> filtrar(@RequestParam(required = false) String titulo,
-                                 @RequestParam(required = false) CategoriaChamado categoria,
-                                 @RequestParam(required = false) PrioridadeChamado prioridade,
-                                 @RequestParam(required = false) LocalDate dataCriacao,
-                                 @RequestParam(required = false) UUID idCriador,
-                                 @RequestParam(required = false) UUID idTecnico) {
+                                                    @RequestParam(required = false) CategoriaChamado categoria,
+                                                    @RequestParam(required = false) PrioridadeChamado prioridade,
+                                                    @RequestParam(required = false) LocalDate dataCriacao,
+                                                    @RequestParam(required = false) UUID idCriador,
+                                                    @RequestParam(required = false) UUID idTecnico) {
         List<ChamadoDTO> chamados = service.filtrar(titulo, categoria, prioridade, dataCriacao, idCriador, idTecnico).stream()
-        .map(chamado -> new ChamadoDTO(chamado.getTitulo(), chamado.getDescricao(), chamado.getCategoria(), chamado.getPrioridade(), chamado.getUsuarioCriador().getId(),chamado.getStatus(),chamado.getDataCriacao(),chamado.getTecnicoResponsavel().map(tecId -> (tecId.getId())).orElse(null),chamado.getId()))
-        .toList();
+                .map((chamado) -> mapper.toDTO(chamado))
+                .toList();
         return ResponseEntity.ok(chamados);
     }
 

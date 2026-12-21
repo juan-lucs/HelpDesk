@@ -6,5 +6,5 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
-public record HistoricoRetornoDTO(Map<UUID, String> autor, String descricao, StatusChamado status, LocalDateTime horadaAlteracao) {
+public record HistoricoDTO(AutorDTO autor, String descricao, StatusChamado status, LocalDateTime horadaAlteracao) {
 }

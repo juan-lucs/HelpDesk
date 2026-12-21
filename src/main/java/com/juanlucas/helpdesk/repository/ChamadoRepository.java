@@ -26,7 +26,7 @@ public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpec
             // que eu acabei de criar um esse VALUE
                     "LEFT JOIN chamado c ON c.status = s.status GROUP BY s.status", nativeQuery = true)
             // aqui eu faço um LEFT JOIN ligado pelo Status da tabela CHAMADO e pelos status (imaginarios) da tabela provisória que eu criei
-            // EU PROTEJO os valores da tabela imaginária, e conto as repetições de cada tipo de status no COUNT(C.ID)
+            // EU PROTEJO os valores da tabela imaginária, e conto as repetições de cada tipo de status no COUNT(c.status)
     List<Object[]> countAllByStatus();
 
     // TODA ESSA MALUQUICE VEIO DO STACKOVERFLOW, não veio de IA!!!! (eu só pedi pro claude explicar essa tabela provisoria que ele cria, MAS SÓ!!!!)
