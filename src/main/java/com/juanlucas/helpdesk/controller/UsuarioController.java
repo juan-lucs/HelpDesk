@@ -1,5 +1,7 @@
 package com.juanlucas.helpdesk.controller;
 
+import com.juanlucas.helpdesk.controller.Mappers.TecnicoMapper;
+import com.juanlucas.helpdesk.controller.Mappers.UsuarioMapper;
 import com.juanlucas.helpdesk.model.entity.Tecnico;
 import com.juanlucas.helpdesk.service.UsuarioService;
 import com.juanlucas.helpdesk.controller.DTO.TecnicoDTO;
@@ -20,10 +22,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UsuarioController {
     private final UsuarioService service;
+    private final UsuarioMapper mapperUser;
+    private final TecnicoMapper mapperTec;
 
     @PostMapping
-    public ResponseEntity<?> salvarUsuario(@Valid @RequestBody UsuarioDTO usuario) {
-            var usuarioEntidade = usuario.mapearparaUsuario();
+    public ResponseEntity<?> salvarUsuario(@Valid @RequestBody UsuarioDTO dto) {
+            var usuarioEntidade = mapperUser.toEntity(dto);
 
             service.salvarUsuario(usuarioEntidade);
 
@@ -33,31 +37,31 @@ public class UsuarioController {
             return ResponseEntity.created(location).build(); // Uma resposta boa, dizendo que usuario foi criado
         }
     @PostMapping("/tecnicos")
-    public ResponseEntity<?> salvarTecnico(@Valid @RequestBody TecnicoDTO tecnico) {
-            var tecnicoEntidade = tecnico.mapearparaTenico();
-            service.salvarTecnico(tecnicoEntidade);
+    public ResponseEntity<?> salvarTecnico(@Valid @RequestBody TecnicoDTO dto) {
+            var tecnico = mapperTec.toEntity(dto);
+            service.salvarTecnico(tecnico);
 
             // http://localhost:8080/tecnico/ID DO USUARIO QUE FOI CRIADO PELO BANCOOO
-            URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(tecnicoEntidade.getId()).toUri();
+            URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(tecnico.getId()).toUri();
             return ResponseEntity.created(location).build();
         }
 
     @GetMapping("{id}")
     public ResponseEntity<?> pegarPorIdUsuario(@PathVariable("id") UUID id) {
         var user = service.pegarPorId(id);
-        return ResponseEntity.ok(new UsuarioDTO(user.getId(), user.getNome(), user.getEmail()));
+        return ResponseEntity.ok(mapperUser.toDTO(user)) ;
     }
 
     @GetMapping("/tecnicos/{id}")
     public ResponseEntity<?> pegarPorIdTecnico(@PathVariable("id") UUID id) {
         Tecnico tecnico = service.pegarPorIdTecnico(id);
-        return ResponseEntity.ok(new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(),tecnico.getEspecialidade()));
+        return ResponseEntity.ok(mapperTec.toDTO(tecnico));
     }
 
     @GetMapping
     public ResponseEntity<List<UsuarioDTO>> listarTodosUsuarios() {
         List<UsuarioDTO> usuarios = service.listarTodosUsuarios().stream()
-                .map(usuario -> (new UsuarioDTO(usuario.getId(), usuario.getNome(), usuario.getEmail())))
+                .map(usuario -> (mapperUser.toDTO(usuario)))
                 .toList();
         return ResponseEntity.ok(usuarios);
     }
@@ -65,7 +69,7 @@ public class UsuarioController {
     @GetMapping("/tecnicos")
     public ResponseEntity<List<TecnicoDTO>> listarTodosTecnicos() {
         List<TecnicoDTO> tec= service.listarTodosTecnicos().stream()
-                .map(tecnico -> (new TecnicoDTO(tecnico.getId(), tecnico.getNome(), tecnico.getEmail(), tecnico.getEspecialidade())))
+                .map(tecnico -> (mapperTec.toDTO(tecnico)))
                 .toList();
         return ResponseEntity.ok(tec);
     }
