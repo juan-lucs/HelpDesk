@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpecificationExecutor<Chamado> {
+public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpecificationExecutor<Chamado> /* <- isso é para o Specification do Service */ {
     @Query("SELECT c.status FROM Chamado c WHERE c.id = :id")
     StatusChamado verificarStatusChamado(@Param("id") UUID id);
 
@@ -28,7 +28,8 @@ public interface ChamadoRepository extends JpaRepository<Chamado, UUID>, JpaSpec
             // aqui eu faço um LEFT JOIN ligado pelo Status da tabela CHAMADO e pelos status (imaginarios) da tabela provisória que eu criei
             // EU PROTEJO os valores da tabela imaginária, e conto as repetições de cada tipo de status no COUNT(c.status)
     List<Object[]> countAllByStatus();
-
+    //    ↳ ele devolve uma lista de ARRAYS. Não um array nem uma lista.
+    //       ↳ serve para devolver uma coluna com cada nome (primeiro valor de cada array), e a quantidade (segundo valor de cada array).
     // TODA ESSA MALUQUICE VEIO DO STACKOVERFLOW, não veio de IA!!!! (eu só pedi pro claude explicar essa tabela provisoria que ele cria, MAS SÓ!!!!)
     //https://stackoverflow.com/questions/64826410/how-to-keep-0-value-entries-when-doing-count-and-groupby-in-sql-server
 }
