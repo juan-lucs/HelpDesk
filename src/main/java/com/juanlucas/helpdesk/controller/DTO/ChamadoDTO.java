@@ -22,9 +22,11 @@ public record ChamadoDTO(
         PrioridadeChamado prioridade,
         @NotNull(message = "O chamado precisa ter um Criador válido!")
         UUID usuarioCriadorId,
+
+        String[] usuarioCriadorNomeEId,
         StatusChamado status,
         LocalDateTime dataCriacao,
-        UUID tecnicoResponsavelId,
+        String[] tecnicoResponsavelIdEId,
         UUID idChamado) {
 
 }
