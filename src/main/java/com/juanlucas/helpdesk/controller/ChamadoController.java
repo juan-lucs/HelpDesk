@@ -47,9 +47,9 @@ public class ChamadoController {
                                                     @RequestParam(required = false) CategoriaChamado categoria,
                                                     @RequestParam(required = false) PrioridadeChamado prioridade,
                                                     @RequestParam(required = false) LocalDate dataCriacao,
-                                                    @RequestParam(required = false) UUID idCriador,
-                                                    @RequestParam(required = false) UUID idTecnico) {
-        List<ChamadoDTO> chamados = service.filtrar(titulo, categoria, prioridade, dataCriacao, idCriador, idTecnico).stream()
+                                                    @RequestParam(required = false) String nomeCriador,
+                                                    @RequestParam(required = false) String nomeTecnico) {
+        List<ChamadoDTO> chamados = service.filtrar(titulo, categoria, prioridade, dataCriacao, nomeCriador, nomeTecnico).stream()
                 .map((chamado) -> mapper.toDTO(chamado))
                 .toList();
         return ResponseEntity.ok(chamados);

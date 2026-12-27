@@ -48,41 +48,46 @@ public class ChamadoService {
     }
 
     // import jakarta.persistence.criteria.Predicate;  <- precisa ser este Predicate
-    // Aqui eu não uso o QUERY BY EXAMPLE, porque ele é mais usado quando eu preciso pesquisar algo "parecido" com um objeto que eu já tenho. Normalmente apenas com String e objetos de textos simples
+    // Aqui eu não uso o QUERY BY EXAMPLE, porque ele é mais usado quando eu preciso pesquisar algo "parecido" com um objeto que eu já tenho.
+    // Por exemplo, eu crio um objeto <Chamado> com titulo "x", e categoria "y", com o example eu consigo puxar todos os chamados que tenham esses atributos exatamente assim.
+
     // O Specification é bom para colocar condições e detalhes específicos.
     public List<Chamado> filtrar(String titulo, CategoriaChamado categoria,
-                                 PrioridadeChamado prioridade, LocalDate dataCriacao, UUID idCriador, UUID idTecnico) {
+                                 PrioridadeChamado prioridade, LocalDate dataCriacao, String nomeCriador, String nomeTecnico) {
 
         // Specification<Chamado> é uma interface funcional do Spring Data JPA:
-        // tem um único método ABSTRATO, Predicate toPredicate(Root<T> root , CriteriaQuery<?> query , CriteriaBuilder cb ).
-        // O <Chamado> é a entidade que está sendo filtrada (a mesma do List<Chamado> retornado).
-
+        // tem um único metodo ABSTRATO, Predicate toPredicate(Root<T> root , CriteriaQuery<?> query , CriteriaBuilder cb )
+        // O specification ele serve APENAS para criar condições na consulta, Já o Criteria é o motor da consulta
+        // Specification usa ele para fazer as condições, root, query e cb são do Criteria.
+        // https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-criteria/persistence-criteria.html <-- Criteria
         Specification<Chamado> filtros = ((root, query, cb) -> {
-            // Isto é uma EXPRESSÃO LAMBDA: root, query e cb são PARÂMETROS (entrada).
-            // Quem chama a lambda é o Spring, dentro do findAll(filtros), e entrega os três já prontos.
+            // Lambda -> root, query e cb são os PARÂMETROS (entrada)
+            // Quem chama a lambda é o Spring, dentro do findAll(filtros), filtros funciona como uma váriavel que guarda essa lambda,
 
-            // root  -> representa a entidade Chamado no FROM da consulta.
-            //         ↳ root.get("x") acessa um ATRIBUTO da classe Java (o nome do atributo, não o nome da coluna no banco).
+            // e o Spring entrega os três parâmetros já prontos, sendo cada um ->
+
+            // root  -> representa a entidade Chamado no FROM da consulta, quase como um "select * from chamado", mas no caso devolve um objeto (só exemplo)
+            //         ↳ root.get("x") não é o valor na linha do banco,
             // query -> a consulta inteira (CriteriaQuery), já criada pelo Spring. Aqui não é usada.
             // cb    -> CriteriaBuilder: uma "fábrica" que CRIA objetos PREDICATE DO CRITERIA (LIKE, =, AND...).
-            //         ↳ Ele NÃO gera SQL. Quem converte tudo em SQL, no final, é o Hibernate.
-            //↳↳↳↳↳↳
-            // Predicate: um objeto pequeno que DESCREVE uma condição do WHERE. Ainda não é SQL.
+            //         ↳ Ele NÃO gera SQL. Quem converte tudo em SQL, no final, é o Hibernate
+
+            // Predicate do Criteria API: representa uma condição (ex.: titulo LIKE ..., prioridade = ...).
+            // Criado pelo CriteriaBuilder (cb) dentro do Specification; o Hibernate converte em SQL (não avalia em memória).
             List<Predicate> condicoes = new ArrayList<>();
 
             // O que o cb cria:
             //   cb.equal(a, b) -> Predicate de  a = b
             //   cb.like(a, b)  -> Predicate de  a LIKE b
             //   cb.lower(x)    -> expressão     LOWER(x)
-            //   cb.and(...)    -> Predicate que junta vários com AND
+            //   cb.and(....)    -> Predicate que junta vários com AND
 
             if (titulo != null && !titulo.isBlank()) {
                 // strip() tira os espaços das pontas e toLowerCase() deixa tudo em minúsculas.
-                // String é IMUTÁVEL: esses métodos não alteram o "titulo" original, eles devolvem uma String NOVA.
                 // Por isso o resultado é guardado em "trecho".
                 String trecho = titulo.strip().toLowerCase();
 
-                // root.get("titulo") pega o ATRIBUTO "titulo" da classe Chamado.
+                // root.get("titulo") pega o ATRIBUTO "titulo" da classe Chamado, que o jpa trouxe do banco.
                 // cb.lower(...) cria a expressão LOWER(titulo).
                 // "%" + trecho + "%" significa "contém o trecho em qualquer posição".
                 condicoes.add(cb.like(cb.lower(root.get("titulo")), "%" + trecho + "%"));
@@ -108,17 +113,19 @@ public class ChamadoService {
                 );
             } // cria o Predicate: dataCriacao BETWEEN inicio , fim
 
-            if (idCriador != null) {
+            if (nomeCriador != null && !nomeCriador.isBlank()) {
                 condicoes.add(
-                        cb.equal(root.get("usuarioCriador").get("id"), idCriador)
-                );
+                        cb.like(cb.lower(root.get("usuarioCriador").get("nome")), nomeCriador.toLowerCase()));
             }
 
-            if (idTecnico != null) {
+            if (nomeTecnico != null && !nomeTecnico.isBlank()) {
                 condicoes.add(
-                        cb.equal(root.get("tecnicoResponsavel").get("id"), idTecnico)
-                );
+                        cb.like(cb.lower(root.get("tecnicoResponsavel").get("nome")), nomeTecnico.toLowerCase()));
+                // quero que você me devolva chamados cujo a coluna Tecnico, que é uma chave estrangeira para a tabela Tecnico, tenha o um tecnico de nome x
+                // para isso preciso usar Inner JOin, já que quero acessar a tabela Tecnico (com Join) e
+                // receber apenas os valores iguais ao nomeTecnico (Inner), não recebendo nada se não existir
             }
+
             // cb.and(Predicate...) é varargs: aceita predicados avulsos OU um array de Predicate.
             // Como a quantidade de condições varia, elas estão numa List, então convertemos em array.
             // toArray(new Predicate[0]): o array vazio só informa o TIPO (Predicate[]).
