@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,7 +54,8 @@ public class HistoricoService {
     @Transactional
     public void registrarAbertura(Chamado chamado) {
         var autor = chamado.getUsuarioCriador();
-        String descricao = "Chamado aberto por " + autor.getNome();
+        var formatter = DateTimeFormatter.ofPattern("dd/MMM/yyyy HH:mm");
+        String descricao = "Chamado aberto por " + autor.getNome() + " em: " + chamado.getDataCriacao().format(formatter);
         registrarHistorico(chamado, autor, descricao);
     }
 
@@ -68,12 +70,6 @@ public class HistoricoService {
     public void registrarAlteracaoStatus(Chamado chamado, Usuario autor, StatusChamado statusAnterior, StatusChamado statusNovo) {
         String descricao = "Status alterado de " + statusAnterior + " para " + statusNovo + " por: " + autor.getNome();
         registrarHistorico(chamado, autor, descricao);
-    }
-
-    @Transactional
-    public Historico registrarComentario(Chamado chamado, Usuario autor) {
-        String descricao = autor.getNome() + " adicionou um comentário";
-        return registrarHistorico(chamado, autor, descricao);
     }
 
     public List<Historico> buscarHistoricoPorChamado(UUID idChamado) {
